@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clinic App</title>
+</head>
+<body>
+
+<h1>Danh Sach Benh Nhan</h1>
+
+<input id="name" placeholder="Ten">
+<input id="age" placeholder="Tuoi">
+<button onclick="addPatient()">Them</button>
+
+<ul id="list"></ul>
+
+<script>
+const API = "http://localhost:5000";
+
+function load() {
+  fetch(API + "/patients")
+    .then(res => res.json())
+    .then(data => {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      data.forEach(p => {
+        list.innerHTML += `<li>${p.name} - ${p.age}</li>`;
+      });
+    });
+}
+
+function addPatient() {
+  fetch(API + "/patients", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      age: document.getElementById("age").value
+    })
+  }).then(() => load());
+}
+
+load();
+</script>
+
+</body>
+</html>

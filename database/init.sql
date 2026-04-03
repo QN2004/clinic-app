@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS clinic;
+
+USE clinic;
+
+CREATE TABLE patients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255),
+    age INT
+);
